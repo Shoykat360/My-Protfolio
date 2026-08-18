@@ -1,0 +1,13 @@
+Two files referenced by the site are not included (add your own):
+
+1. Shoykat_Saha_Subrata_Resume.pdf
+   -> Export your CV as a PDF and place it here as:
+      /public/Shoykat_Saha_Subrata_Resume.pdf
+      (this is what the "Download CV" button links to)
+
+2. og-image.png
+   -> A 1200x630px image used when the site link is shared on social
+      media / WhatsApp / LinkedIn. Place it here as:
+      /public/og-image.png
+
+Delete this file once you've added both.

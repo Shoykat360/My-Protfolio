@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border dark:border-border;
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-bg text-ink font-body antialiased transition-colors duration-300;
+    overflow-x: hidden;
+  }
+  img, svg {
+    display: block;
+    max-width: 100%;
+  }
+  a {
+    text-decoration: none;
+  }
+  .light body {
+    @apply bg-bg-light text-ink-light;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+  ::selection {
+    background: #49E8D2;
+    color: #080B0F;
+  }
+  :focus-visible {
+    outline: 2px solid #49E8D2;
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-mono text-[11px] tracking-[0.28em] uppercase text-cyan-scan/80;
+  }
+
+  .glass {
+    @apply bg-surface-2/60 backdrop-blur-xl border border-white/[0.06];
+  }
+  .light .glass {
+    @apply bg-white/70 border-black/[0.06];
+  }
+
+  .section {
+    @apply relative py-20 px-4 sm:px-6 md:px-10 md:py-32;
+  }
+
+  .section-inner {
+    @apply max-w-6xl mx-auto;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-full bg-cyan-scan text-bg font-semibold px-6 py-3 text-sm tracking-wide transition-transform duration-300 hover:scale-[1.03] hover:brightness-110 active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/15 text-ink px-6 py-3 text-sm font-medium tracking-wide transition-colors duration-300 hover:border-cyan-scan/60 hover:text-cyan-scan;
+  }
+  .light .btn-ghost {
+    @apply border-black/15 text-ink-light hover:border-cyan-scan hover:text-cyan-scan;
+  }
+
+  .light .text-ink {
+    color: #0B1114;
+  }
+  .light .text-ink-muted {
+    color: #5B6B68;
+  }
+
+  .chip {
+    @apply font-mono text-[11px] tracking-wide uppercase px-2.5 py-1 rounded-md border border-white/10 text-ink-muted bg-white/[0.03];
+  }
+  .light .chip {
+    @apply border-black/10 text-ink-light-muted bg-black/[0.03];
+  }
+
+  .card {
+    @apply rounded-2xl glass p-6 md:p-8;
+  }
+
+  .reticle {
+    position: relative;
+  }
+  .reticle::before,
+  .reticle::after,
+  .reticle > .corner-tl,
+  .reticle > .corner-br {
+    content: '';
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .bg-grid {
+    background-image: linear-gradient(rgba(73,232,210,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(73,232,210,0.07) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+
+  @media (max-width: 640px) {
+    .text-balance {
+      text-wrap: pretty;
+    }
+  }
+}
